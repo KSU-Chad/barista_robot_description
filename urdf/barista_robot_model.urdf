@@ -266,6 +266,30 @@
                iyy="0.003538" iyz="0.0" izz="0.0064"/>
     </inertial>
   </link>
-  
+
+ 
+  <joint name="laser_joint" type="fixed">
+    <parent link="chassis"/>
+    <child link="laser_link"/>
+    <origin xyz="0.10 0 0.1075" rpy="0 0 0"/>
+  </joint>
+  <link name="laser_link">
+    <visual>
+      <origin xyz="0 0 -0.030" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://barista_robot_description/meshes/slamtec_rplidar_a2m8.dae"/>
+      </geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 -0.0095" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.038" length="0.041"/></geometry>
+    </collision>
+    <inertial>
+      <mass value="0.15"/>
+      <inertia ixx="0.0000752" ixy="0.0" ixz="0.0"
+               iyy="0.0000752" iyz="0.0" izz="0.000108"/>
+    </inertial>
+  </link>
+
 
 </robot>
