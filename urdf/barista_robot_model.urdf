@@ -161,10 +161,111 @@
     <child link="back_caster_link"/>
     <origin xyz="-0.14 0 -0.0885" rpy="0 0 0"/>
   </joint>
-  
+
   <gazebo reference="back_caster_link">
     <mu1>0.0</mu1>
     <mu2>0.0</mu2>
   </gazebo>
+
+  <joint name="front_left_standoff_joint" type="fixed">
+    <parent link="chassis"/>
+    <child link="front_left_standoff_link"/>
+    <origin xyz="0.07 0.125 0.1875" rpy="0 0 0"/>
+  </joint>
+  <link name="front_left_standoff_link">
+    <visual>
+      <geometry><cylinder radius="0.01" length="0.22"/></geometry>
+      <material name="black"/>
+    </visual>
+    <collision>
+      <geometry><cylinder radius="0.01" length="0.22"/></geometry>
+    </collision>
+    <inertial>
+      <mass value="0.05"/>
+      <inertia ixx="0.000203" ixy="0.0" ixz="0.0"
+               iyy="0.000203" iyz="0.0" izz="0.0000025"/>
+    </inertial>
+  </link>
+
+  <joint name="front_right_standoff_joint" type="fixed">
+    <parent link="chassis"/>
+    <child link="front_right_standoff_link"/>
+    <origin xyz="0.07 -0.125 0.1875" rpy="0 0 0"/>
+  </joint>
+  <link name="front_right_standoff_link">
+    <visual>
+      <geometry><cylinder radius="0.01" length="0.22"/></geometry>
+      <material name="black"/>
+    </visual>
+    <collision>
+      <geometry><cylinder radius="0.01" length="0.22"/></geometry>
+    </collision>
+    <inertial>
+      <mass value="0.05"/>
+      <inertia ixx="0.000203" ixy="0.0" ixz="0.0"
+               iyy="0.000203" iyz="0.0" izz="0.0000025"/>
+    </inertial>
+  </link>
+
+  <joint name="back_left_standoff_joint" type="fixed">
+    <parent link="chassis"/>
+    <child link="back_left_standoff_link"/>
+    <origin xyz="-0.07 0.125 0.1875" rpy="0 0 0"/>
+  </joint>
+  <link name="back_left_standoff_link">
+    <visual>
+      <geometry><cylinder radius="0.01" length="0.22"/></geometry>
+      <material name="black"/>
+    </visual>
+    <collision>
+      <geometry><cylinder radius="0.01" length="0.22"/></geometry>
+    </collision>
+    <inertial>
+      <mass value="0.05"/>
+      <inertia ixx="0.000203" ixy="0.0" ixz="0.0"
+               iyy="0.000203" iyz="0.0" izz="0.0000025"/>
+    </inertial>
+  </link>
+
+  <joint name="back_right_standoff_joint" type="fixed">
+    <parent link="chassis"/>
+    <child link="back_right_standoff_link"/>
+    <origin xyz="-0.07 -0.125 0.1875" rpy="0 0 0"/>
+  </joint>
+  <link name="back_right_standoff_link">
+    <visual>
+      <geometry><cylinder radius="0.01" length="0.22"/></geometry>
+      <material name="black"/>
+    </visual>
+    <collision>
+      <geometry><cylinder radius="0.01" length="0.22"/></geometry>
+    </collision>
+    <inertial>
+      <mass value="0.05"/>
+      <inertia ixx="0.000203" ixy="0.0" ixz="0.0"
+               iyy="0.000203" iyz="0.0" izz="0.0000025"/>
+    </inertial>
+  </link>
+
+    <joint name="cup_holder_tray_joint" type="fixed">
+    <parent link="chassis"/>
+    <child link="cup_holder_tray_link"/>
+    <origin xyz="0 0 0.3425" rpy="0 0 0"/>
+  </joint>
+  <link name="cup_holder_tray_link">
+    <visual>
+      <geometry><cylinder radius="0.16" length="0.09"/></geometry>
+      <material name="purple"/>
+    </visual>
+    <collision>
+      <geometry><cylinder radius="0.16" length="0.09"/></geometry>
+    </collision>
+    <inertial>
+      <mass value="0.5"/>
+      <inertia ixx="0.003538" ixy="0.0" ixz="0.0"
+               iyy="0.003538" iyz="0.0" izz="0.0064"/>
+    </inertial>
+  </link>
+  
 
 </robot>
