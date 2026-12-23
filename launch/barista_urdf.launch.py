@@ -20,6 +20,7 @@ def generate_launch_description():
     pkg = get_package_share_directory(package_description)
     robot_desc_path = os.path.join(pkg, 'urdf', urdf_file)
     rviz_config_dir = os.path.join(get_package_share_directory(package_description), 'rviz', 'view_bot.rviz')
+    world_path = os.path.join(pkg, 'world', 'barista_land.sdf')
 
     # Start Gazebo #
     set_resource_path = SetEnvironmentVariable(
@@ -29,7 +30,7 @@ def generate_launch_description():
         PythonLaunchDescriptionSource(os.path.join(
             get_package_share_directory('ros_gz_sim'),
             'launch', 'gz_sim.launch.py')),
-        launch_arguments={'gz_args': '-r empty.sdf'}.items())
+            launch_arguments={'gz_args': f'-r {world_path}'}.items())
 
     # Robot State Publisher #
     robot_state_publisher_node = Node(
