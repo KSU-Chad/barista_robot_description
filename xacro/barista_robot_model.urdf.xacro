@@ -51,7 +51,8 @@
 
   <xacro:include filename="drive_wheel.xacro"/>
   <xacro:include filename="caster_wheel.xacro"/>
-  <xacro:include filename="$(find barista_robot_description)/xacro/standoff_rod.xacro"/>
+  <xacro:include filename="standoff_rod.xacro"/>
+  <xacro:include filename="cup_holder_tray.xacro"/>
 
 
   <xacro:drive_wheel wheel_name="left_wheel_link"/>
@@ -72,27 +73,7 @@
   <xacro:standoff_rod rod_name="back_left_standoff"   width="0.02" length="0.22" x_pos="-0.07" y_pos="0.125"/>
   <xacro:standoff_rod rod_name="back_right_standoff"  width="0.02" length="0.22" x_pos="-0.07" y_pos="-0.125"/>
 
-
-
-  <joint name="cup_holder_tray_joint" type="fixed">
-    <parent link="chassis"/>
-    <child link="cup_holder_tray_link"/>
-    <origin xyz="0 0 0.3425" rpy="0 0 0"/>
-  </joint>
-  <link name="cup_holder_tray_link">
-    <visual>
-      <geometry><cylinder radius="0.16" length="0.09"/></geometry>
-      <material name="purple"/>
-    </visual>
-    <collision>
-      <geometry><cylinder radius="0.16" length="0.09"/></geometry>
-    </collision>
-    <inertial>
-      <mass value="0.5"/>
-      <inertia ixx="0.003538" ixy="0.0" ixz="0.0"
-               iyy="0.003538" iyz="0.0" izz="0.0064"/>
-    </inertial>
-  </link>
+  <xacro:cup_holder_tray/>
 
  
   <joint name="laser_joint" type="fixed">
