@@ -15,7 +15,7 @@
         <geometry>
           <cylinder radius="${width/2}" length="${length}"/>
         </geometry>
-        <material name="black"/>
+        <material name="white"/>
       </visual>
 
       <collision>
