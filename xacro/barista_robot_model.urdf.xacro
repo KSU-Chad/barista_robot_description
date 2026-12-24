@@ -50,6 +50,8 @@
   </joint>
 
   <xacro:include filename="drive_wheel.xacro"/>
+  <xacro:include filename="caster_wheel.xacro"/>
+
   <xacro:drive_wheel wheel_name="left_wheel_link"/>
   <xacro:drive_wheel wheel_name="right_wheel_link"/>
 
@@ -57,65 +59,12 @@
   <xacro:drive_wheel_joint joint_name="right_wheel_joint" wheel_name="right_wheel_link" y_pos="-0.145"/>
 
 
-  <link name="front_caster_link">
-    <visual>
-      <geometry>
-        <sphere radius="0.011"/>
-      </geometry>
-      <material name="black"/>
-    </visual>
-    <collision>
-      <geometry>
-        <sphere radius="0.011"/>
-      </geometry>
-    </collision>
-    <inertial>
-      <mass value="0.05"/>
-      <inertia ixx="0.00000242" ixy="0.0" ixz="0.0"
-               iyy="0.00000242" iyz="0.0" izz="0.00000242"/>
-    </inertial>
-  </link>
+  <xacro:caster_wheel wheel_name="front_caster_link"/>
+  <xacro:caster_wheel wheel_name="back_caster_link"/>
 
-  <joint name="front_caster_joint" type="fixed">
-    <parent link="chassis"/>
-    <child link="front_caster_link"/>
-    <origin xyz="0.14 0 -0.0885" rpy="0 0 0"/>
-  </joint>
+  <xacro:caster_wheel_joint joint_name="front_caster_joint" wheel_name="front_caster_link" x_pos="0.14"/>
+  <xacro:caster_wheel_joint joint_name="back_caster_joint" wheel_name="back_caster_link" x_pos="-0.14"/>
 
-  <gazebo reference="front_caster_link">
-    <mu1>0.0</mu1>
-    <mu2>0.0</mu2>
-  </gazebo>
-
-  <link name="back_caster_link">
-    <visual>
-      <geometry>
-        <sphere radius="0.011"/>
-      </geometry>
-      <material name="black"/>
-    </visual>
-    <collision>
-      <geometry>
-        <sphere radius="0.011"/>
-      </geometry>
-    </collision>
-    <inertial>
-      <mass value="0.05"/>
-      <inertia ixx="0.00000242" ixy="0.0" ixz="0.0"
-               iyy="0.00000242" iyz="0.0" izz="0.00000242"/>
-    </inertial>
-  </link>
-
-  <joint name="back_caster_joint" type="fixed">
-    <parent link="chassis"/>
-    <child link="back_caster_link"/>
-    <origin xyz="-0.14 0 -0.0885" rpy="0 0 0"/>
-  </joint>
-
-  <gazebo reference="back_caster_link">
-    <mu1>0.0</mu1>
-    <mu2>0.0</mu2>
-  </gazebo>
 
   <joint name="front_left_standoff_joint" type="fixed">
     <parent link="chassis"/>

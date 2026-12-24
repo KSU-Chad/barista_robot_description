@@ -3,6 +3,7 @@
 
   <xacro:property name="wheel_width" value="0.0206"/>
   <xacro:property name="wheel_radius" value="0.0352"/>
+  <xacro:property name="wheel_mass" value="0.15"/>
 
   <xacro:macro name="drive_wheel" params="wheel_name">
     <link name="${wheel_name}">
@@ -23,8 +24,10 @@
 
       <inertial>
         <origin rpy="0 1.5707 1.5707" xyz="0 0 0"/>
-        <mass value="0.15"/>
-        <inertia ixx="0.0000518" ixy="0" ixz="0" iyy="0.0000518" iyz="0" izz="0.0000929"/>
+          <mass value="${wheel_mass}"/>
+          <inertia ixx="${wheel_mass*(3*wheel_radius**2 + wheel_width**2)/12}" ixy="0" ixz="0"
+                 iyy="${wheel_mass*(3*wheel_radius**2 + wheel_width**2)/12}" iyz="0"
+                 izz="${wheel_mass*wheel_radius**2/2}"/>
       </inertial>
     </link>
   </xacro:macro>
