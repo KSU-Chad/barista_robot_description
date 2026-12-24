@@ -51,6 +51,8 @@
 
   <xacro:include filename="drive_wheel.xacro"/>
   <xacro:include filename="caster_wheel.xacro"/>
+  <xacro:include filename="$(find barista_robot_description)/xacro/standoff_rod.xacro"/>
+
 
   <xacro:drive_wheel wheel_name="left_wheel_link"/>
   <xacro:drive_wheel wheel_name="right_wheel_link"/>
@@ -65,88 +67,14 @@
   <xacro:caster_wheel_joint joint_name="front_caster_joint" wheel_name="front_caster_link" x_pos="0.14"/>
   <xacro:caster_wheel_joint joint_name="back_caster_joint" wheel_name="back_caster_link" x_pos="-0.14"/>
 
+  <xacro:standoff_rod rod_name="front_left_standoff"  width="0.02" length="0.22" x_pos="0.07"  y_pos="0.125"/>
+  <xacro:standoff_rod rod_name="front_right_standoff" width="0.02" length="0.22" x_pos="0.07"  y_pos="-0.125"/>
+  <xacro:standoff_rod rod_name="back_left_standoff"   width="0.02" length="0.22" x_pos="-0.07" y_pos="0.125"/>
+  <xacro:standoff_rod rod_name="back_right_standoff"  width="0.02" length="0.22" x_pos="-0.07" y_pos="-0.125"/>
 
-  <joint name="front_left_standoff_joint" type="fixed">
-    <parent link="chassis"/>
-    <child link="front_left_standoff_link"/>
-    <origin xyz="0.07 0.125 0.1875" rpy="0 0 0"/>
-  </joint>
-  <link name="front_left_standoff_link">
-    <visual>
-      <geometry><cylinder radius="0.01" length="0.22"/></geometry>
-      <material name="black"/>
-    </visual>
-    <collision>
-      <geometry><cylinder radius="0.01" length="0.22"/></geometry>
-    </collision>
-    <inertial>
-      <mass value="0.05"/>
-      <inertia ixx="0.000203" ixy="0.0" ixz="0.0"
-               iyy="0.000203" iyz="0.0" izz="0.0000025"/>
-    </inertial>
-  </link>
 
-  <joint name="front_right_standoff_joint" type="fixed">
-    <parent link="chassis"/>
-    <child link="front_right_standoff_link"/>
-    <origin xyz="0.07 -0.125 0.1875" rpy="0 0 0"/>
-  </joint>
-  <link name="front_right_standoff_link">
-    <visual>
-      <geometry><cylinder radius="0.01" length="0.22"/></geometry>
-      <material name="black"/>
-    </visual>
-    <collision>
-      <geometry><cylinder radius="0.01" length="0.22"/></geometry>
-    </collision>
-    <inertial>
-      <mass value="0.05"/>
-      <inertia ixx="0.000203" ixy="0.0" ixz="0.0"
-               iyy="0.000203" iyz="0.0" izz="0.0000025"/>
-    </inertial>
-  </link>
 
-  <joint name="back_left_standoff_joint" type="fixed">
-    <parent link="chassis"/>
-    <child link="back_left_standoff_link"/>
-    <origin xyz="-0.07 0.125 0.1875" rpy="0 0 0"/>
-  </joint>
-  <link name="back_left_standoff_link">
-    <visual>
-      <geometry><cylinder radius="0.01" length="0.22"/></geometry>
-      <material name="black"/>
-    </visual>
-    <collision>
-      <geometry><cylinder radius="0.01" length="0.22"/></geometry>
-    </collision>
-    <inertial>
-      <mass value="0.05"/>
-      <inertia ixx="0.000203" ixy="0.0" ixz="0.0"
-               iyy="0.000203" iyz="0.0" izz="0.0000025"/>
-    </inertial>
-  </link>
-
-  <joint name="back_right_standoff_joint" type="fixed">
-    <parent link="chassis"/>
-    <child link="back_right_standoff_link"/>
-    <origin xyz="-0.07 -0.125 0.1875" rpy="0 0 0"/>
-  </joint>
-  <link name="back_right_standoff_link">
-    <visual>
-      <geometry><cylinder radius="0.01" length="0.22"/></geometry>
-      <material name="black"/>
-    </visual>
-    <collision>
-      <geometry><cylinder radius="0.01" length="0.22"/></geometry>
-    </collision>
-    <inertial>
-      <mass value="0.05"/>
-      <inertia ixx="0.000203" ixy="0.0" ixz="0.0"
-               iyy="0.000203" iyz="0.0" izz="0.0000025"/>
-    </inertial>
-  </link>
-
-    <joint name="cup_holder_tray_joint" type="fixed">
+  <joint name="cup_holder_tray_joint" type="fixed">
     <parent link="chassis"/>
     <child link="cup_holder_tray_link"/>
     <origin xyz="0 0 0.3425" rpy="0 0 0"/>

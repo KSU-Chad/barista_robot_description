@@ -1,0 +1,36 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <xacro:property name="rod_mass" value="0.05"/>
+
+  <xacro:macro name="standoff_rod" params="rod_name width length x_pos y_pos">
+    <joint name="${rod_name}_joint" type="fixed">
+      <origin rpy="0 0 0" xyz="${x_pos} ${y_pos} ${0.0775 + length/2}"/>
+      <parent link="chassis"/>
+      <child link="${rod_name}_link"/>
+    </joint>
+
+    <link name="${rod_name}_link">
+      <visual>
+        <geometry>
+          <cylinder radius="${width/2}" length="${length}"/>
+        </geometry>
+        <material name="black"/>
+      </visual>
+
+      <collision>
+        <geometry>
+          <cylinder radius="${width/2}" length="${length}"/>
+        </geometry>
+      </collision>
+
+      <inertial>
+        <mass value="${rod_mass}"/>
+        <inertia ixx="${rod_mass*(3*(width/2)**2 + length**2)/12}" ixy="0" ixz="0"
+                 iyy="${rod_mass*(3*(width/2)**2 + length**2)/12}" iyz="0"
+                 izz="${rod_mass*(width/2)**2/2}"/>
+      </inertial>
+    </link>
+  </xacro:macro>
+
+</robot>
