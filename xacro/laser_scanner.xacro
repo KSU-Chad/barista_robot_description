@@ -27,12 +27,6 @@
       </inertial>
     </link>
 
-    <gazebo>
-      <plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors">
-        <render_engine>ogre2</render_engine>
-      </plugin>
-    </gazebo>
-
     <gazebo reference="laser_link">
       <sensor name="laser_sensor" type="gpu_lidar">
         <always_on>true</always_on>
