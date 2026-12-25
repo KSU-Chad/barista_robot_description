@@ -1,5 +1,8 @@
 <?xml version="1.0"?>
-<robot name="barista_robot" xmlns:xacro="http://www.ros.org/wiki/xacro">
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="barista_robot">
+
+  <xacro:arg name="robot_name" default="barista_bot"/>
+  <xacro:arg name="color" default="purple"/>
 
   <material name="red">
     <color rgba="0.8 0.1 0.1 1.0"/>
@@ -29,7 +32,7 @@
       <geometry>
         <cylinder radius="0.178" length="0.155"/>
       </geometry>
-      <material name="blue"/>
+      <material name="$(arg color)"/>
     </visual>
     <collision>
       <geometry>
@@ -89,7 +92,7 @@
   <gazebo>
     <plugin filename="gz-sim-joint-state-publisher-system"
             name="gz::sim::systems::JointStatePublisher">
-        <topic>/joint_states</topic>
+        <topic>/$(arg robot_name)/joint_states</topic>
         <update_rate>30</update_rate>
         <!-- Publish the state of these joints -->
         <joint_name>left_wheel_joint</joint_name>
@@ -106,14 +109,14 @@
         <right_joint>right_wheel_joint</right_joint>
         <wheel_separation>0.29</wheel_separation>
         <wheel_radius>0.0352</wheel_radius>
-        <topic>cmd_vel</topic>
+        <topic>/$(arg robot_name)/cmd_vel</topic>
         <publish_odom>true</publish_odom>
         <publish_odom_tf>true</publish_odom_tf>
         <publish_wheel_tf>true</publish_wheel_tf>
-        <odom_topic>odom</odom_topic>
+        <odom_topic>/$(arg robot_name)/odom</odom_topic>
         <tf_topic>tf</tf_topic>
-        <frame_id>odom</frame_id>
-        <child_frame_id>base_link</child_frame_id>
+        <frame_id>$(arg robot_name)/odom</frame_id>
+        <child_frame_id>$(arg robot_name)/base_link</child_frame_id>
     </plugin>
   </gazebo>
 

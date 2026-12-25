@@ -17,7 +17,7 @@
         <geometry>
           <cylinder radius="${tray_radius}" length="${tray_height}"/>
         </geometry>
-        <material name="blue"/>
+        <material name="$(arg color)"/>
       </visual>
 
       <collision>
